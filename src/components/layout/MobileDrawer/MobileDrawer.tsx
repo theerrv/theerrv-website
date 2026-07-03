@@ -17,9 +17,17 @@
  *   - Close after a link is tapped (so the new page is visible).
  *
  * Developer notes:
- *   - Rendered by Navbar (not portalled) — it sits at z-50 over page content.
- *     If a future overlay needs to sit above it, switch to a portal.
+ *   - Rendered through a React PORTAL into <body>. This is required for
+ *     correctness, not cosmetics: the Navbar <header> applies `backdrop-blur`
+ *     once the page is scrolled, and a non-`none` backdrop-filter makes an
+ *     ancestor the *containing block* for its `position: fixed` descendants.
+ *     If the drawer lived inside the header, its `fixed inset-0` would resolve
+ *     against the 64px header box (not the viewport) after scrolling, so the
+ *     overlay/panel would shrink to the header strip and the page would show
+ *     through. Portalling to <body> keeps `fixed` relative to the viewport at
+ *     all scroll positions.
  */
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
@@ -50,7 +58,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -82,7 +90,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
               duration: 0.3,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="absolute right-0 top-0 flex h-full w-[82%] max-w-sm flex-col bg-surface shadow-2xl"
+            className="absolute right-0 top-0 flex h-full w-[82%] max-w-sm flex-col bg-white shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-black/5 px-5 py-4">
               <Logo onClick={onClose} />
@@ -131,6 +139,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
