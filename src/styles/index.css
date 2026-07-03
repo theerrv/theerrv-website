@@ -1,0 +1,65 @@
+/**
+ * Global stylesheet.
+ *
+ * Purpose:
+ *   - Load Tailwind's three layers.
+ *   - Define a small set of base defaults and a couple of reusable component
+ *     classes that are awkward to express as one-off utilities.
+ *
+ * Rule of thumb:
+ *   Prefer Tailwind utilities in components. Only add to `@layer components`
+ *   here when a pattern is repeated app-wide AND reads better as a named class.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Smooth in-page anchor scrolling (e.g. "View Openings" jump links). */
+    scroll-behavior: smooth;
+  }
+
+  /* Respect users who prefer reduced motion: kill smooth scroll + trim any
+     CSS animations/transitions to near-instant. Framer Motion is handled
+     separately via <MotionConfig reducedMotion="user">. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  html,
+  body {
+    @apply bg-surface text-ink-800 font-sans antialiased;
+  }
+
+  /* Consistent, brand-tinted focus ring for keyboard users (a11y). */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-surface;
+  }
+
+  ::selection {
+    @apply bg-primary-600 text-white;
+  }
+}
+
+@layer components {
+  /* Gradient text used for hero highlights, matching the reference site. */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-600 to-primary-400 bg-clip-text text-transparent;
+  }
+
+  /* Subtle section eyebrow label. */
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-wider text-primary-600;
+  }
+}

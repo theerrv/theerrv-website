@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:theerrv-web.vercel.app)",
+      "Read(//c/Users/Admin/AppData/Local/Temp/claude/**)",
+      "Bash(curl -s \"https://theerrv-web.vercel.app/\" -o home.html)",
+      "Bash(npm install *)",
+      "Bash(npm run *)"
+    ]
+  }
+}

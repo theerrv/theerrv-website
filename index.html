@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>THEERRV — DoMe for your vision</title>
+    <meta
+      name="description"
+      content="THEERRV engineers scalable, secure digital solutions — custom software, cloud, AI automation and enterprise integration that translate technical excellence into business growth."
+    />
+    <meta name="theme-color" content="#4f46e5" />
+
+    <!--
+      Default social-share tags (fallback for crawlers that don't run JS).
+      Per-page values are set at runtime by the <Seo> component (react-helmet).
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="THEERRV" />
+    <meta property="og:title" content="THEERRV — DoMe for your vision" />
+    <meta
+      property="og:description"
+      content="Scalable, secure digital solutions — custom software, cloud, AI automation and enterprise integration."
+    />
+    <meta property="og:image" content="/logo.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Structured data: Organization (contact + brand) for rich results. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "THEERRV",
+        "slogan": "DoMe for your vision",
+        "url": "https://theerrv.com",
+        "logo": "https://theerrv.com/logo.jpg",
+        "email": "Theerrv@gmail.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-63693-72124",
+          "contactType": "customer support",
+          "areaServed": "IN"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Vellore",
+          "addressRegion": "Tamil Nadu",
+          "addressCountry": "IN"
+        }
+      }
+    </script>
+
+    <!-- Fonts: Geist (matches the reference site). Preconnect for speed. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- React mounts here. Everything else is rendered by the SPA. -->
+    <div id="root"></div>
+    <script type="module" src="/src/app/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+# Allow all crawlers full access.
+User-agent: *
+Allow: /
+
+# Point crawlers at the sitemap (generate/host before launch).
+Sitemap: https://theerrv.com/sitemap.xml
