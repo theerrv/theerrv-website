@@ -10,7 +10,10 @@ Production launch runbook for theerrv.com. Code-level concerns are handled in
 - **Security headers** — CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`,
   `Referrer-Policy`, `Permissions-Policy`.
 - **Caching** — `/assets/*` (content-hashed) served `immutable`, 1 year.
-- **Redirect** — `www.theerrv.com` → `https://theerrv.com` (301).
+
+> The apex↔www canonical redirect is NOT in `vercel.json` — Vercel handles it
+> from the Domains dashboard based on which domain you mark primary. Do not add
+> a redirect rule here too, or you'll create a redirect loop.
 
 > If you later add analytics/fonts/APIs from new origins, widen the CSP
 > `script-src` / `connect-src` / `font-src` accordingly, or they'll be blocked.
@@ -24,15 +27,16 @@ Production launch runbook for theerrv.com. Code-level concerns are handled in
    Redeploy after adding (Vite inlines `VITE_*` vars at build time).
 
 2. **Custom domain & HTTPS** — Project → Settings → Domains:
-   - Add `theerrv.com` (apex) and `www.theerrv.com`.
-   - Set **`theerrv.com` as primary**; Vercel auto-provisions the TLS cert and
-     the `www` → apex redirect works with the rule in `vercel.json`.
+   - Add BOTH `theerrv.com` (apex) and `www.theerrv.com`.
+   - Mark ONE as primary (currently `www.theerrv.com`); Vercel auto-redirects
+     the other to it and provisions the TLS cert. Don't duplicate this redirect
+     in `vercel.json`.
    - At your registrar, point DNS as Vercel instructs (apex `A`/`ALIAS`,
      `www` `CNAME`). Verify HTTPS resolves before announcing.
 
 3. **Uptime monitor** — In UptimeRobot / BetterStack / Pingdom, monitor
-   `https://theerrv.com/health.txt` (HTTP 200, body `ok`) every 1–5 min. It's a
-   tiny static file, so checks stay cheap. Alert to email/Slack.
+   `https://www.theerrv.com/health.txt` (HTTP 200, body `ok`) every 1–5 min.
+   It's a tiny static file, so checks stay cheap. Alert to email/Slack.
 
 ## Pre-launch gate
 
