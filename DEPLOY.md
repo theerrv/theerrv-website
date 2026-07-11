@@ -24,7 +24,10 @@ Production launch runbook for theerrv.com. Code-level concerns are handled in
    for the **Production** environment:
    - `VITE_API_BASE_URL` = `https://api.theerrv.com`
    - `VITE_CONTACT_ENDPOINT` = `/v1/contact`
-   Redeploy after adding (Vite inlines `VITE_*` vars at build time).
+   - `VITE_FEATURE_PORTFOLIO_ENABLED` = `true` (set `false` to hide Portfolio)
+   - `VITE_FEATURE_CAREERS_ENABLED` = `true` (set `false` to hide Careers)
+   Redeploy after adding/changing (Vite inlines `VITE_*` vars at BUILD time —
+   a value change does not take effect until the next deploy).
 
 2. **Custom domain & HTTPS** — Project → Settings → Domains:
    - Add BOTH `theerrv.com` (apex) and `www.theerrv.com`.

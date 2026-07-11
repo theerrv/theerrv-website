@@ -38,19 +38,19 @@ export interface FeatureFlagDefinition {
  *
  * NOTE on defaults: Portfolio and Careers default to ENABLED so existing
  * behaviour is preserved until an environment explicitly turns them off with
- * `VITE_FEATURE_PORTFOLIO=false` / `VITE_FEATURE_CAREERS=false`.
+ * `VITE_FEATURE_PORTFOLIO_ENABLED=false` / `VITE_FEATURE_CAREERS_ENABLED=false`.
  */
 export const FEATURE_FLAGS = {
   portfolio: {
     key: 'portfolio',
     description: 'The Portfolio page, its route, and its navigation entry.',
-    envVar: 'VITE_FEATURE_PORTFOLIO',
+    envVar: 'VITE_FEATURE_PORTFOLIO_ENABLED',
     defaultEnabled: true,
   },
   careers: {
     key: 'careers',
     description: 'The Careers page, its route, and its navigation entry.',
-    envVar: 'VITE_FEATURE_CAREERS',
+    envVar: 'VITE_FEATURE_CAREERS_ENABLED',
     defaultEnabled: true,
   },
 } as const satisfies Record<string, FeatureFlagDefinition>;
@@ -69,8 +69,8 @@ export type FeatureFlagOverrides = Partial<FeatureFlagState>;
  * Kept in lockstep with the registry keys above.
  */
 const ENV_VALUES: Record<FeatureFlagKey, string | undefined> = {
-  portfolio: import.meta.env.VITE_FEATURE_PORTFOLIO,
-  careers: import.meta.env.VITE_FEATURE_CAREERS,
+  portfolio: import.meta.env.VITE_FEATURE_PORTFOLIO_ENABLED,
+  careers: import.meta.env.VITE_FEATURE_CAREERS_ENABLED,
 };
 
 const TRUTHY = new Set(['1', 'true', 'on', 'yes', 'enabled']);
