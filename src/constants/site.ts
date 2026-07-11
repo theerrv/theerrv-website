@@ -30,6 +30,6 @@ export const SITE = {
 
 /** External / social links. Kept separate so social handles are easy to swap. */
 export const SOCIAL_LINKS = {
-  linkedin: 'https://www.linkedin.com/company/theerrv',
+  linkedin: 'https://www.linkedin.com/in/theerrv/',
   twitter: 'https://twitter.com/theerrv',
 } as const;

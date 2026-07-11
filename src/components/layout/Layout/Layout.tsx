@@ -17,13 +17,33 @@
  * Developer notes:
  *   - Page-level enter/exit animation is handled by <AnimatePresence> in the
  *     router, NOT here, so this component stays purely structural.
+ *   - On mount we prefetch the other route chunks once the browser is idle, so
+ *     the first navigation to a page doesn't flash the Suspense loader (which
+ *     previously caused a one-time footer layout shift).
  */
+import { useEffect } from 'react';
 import { Navbar } from '../Navbar/Navbar';
 import { Footer } from '../Footer/Footer';
 import { AnimatedOutlet } from '../AnimatedOutlet/AnimatedOutlet';
 import { WhatsAppButton } from '../WhatsAppButton/WhatsAppButton';
+import { prefetchRoutes } from '@/app/lazyPages';
 
 export function Layout() {
+  useEffect(() => {
+    // Warm route chunks during idle time. Fall back to a short timeout on
+    // browsers without requestIdleCallback (e.g. Safari).
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (win.requestIdleCallback) {
+      const id = win.requestIdleCallback(prefetchRoutes);
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(prefetchRoutes, 1500);
+    return () => window.clearTimeout(id);
+  }, []);
+
   return (
     <div className="flex min-h-screen flex-col bg-surface">
       {/* Keyboard users can jump straight to page content. */}

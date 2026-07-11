@@ -60,8 +60,10 @@ export default {
         },
       },
       fontFamily: {
+        // Body copy + UI. Montserrat is the closest free match to the
+        // reference brand's humanist-geometric body face.
         sans: [
-          'Geist',
+          'Montserrat',
           'ui-sans-serif',
           'system-ui',
           '-apple-system',
