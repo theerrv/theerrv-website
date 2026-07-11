@@ -24,7 +24,6 @@ import {
   ServicesPreviewSection,
   ProcessSection,
   TechStackSection,
-  IndustriesSection,
 } from './sections';
 
 export function HomePage() {
@@ -42,7 +41,6 @@ export function HomePage() {
       <ServicesPreviewSection />
       <ProcessSection />
       <TechStackSection />
-      <IndustriesSection />
 
       <CTASection
         title="Ready to build something exceptional?"

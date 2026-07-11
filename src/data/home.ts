@@ -27,12 +27,6 @@ import {
   ClipboardList,
   PenTool,
   LayoutDashboard,
-  Landmark,
-  HeartPulse,
-  ShoppingCart,
-  Truck,
-  Boxes,
-  Factory,
 } from 'lucide-react';
 import type { FeatureItem, IconComponent, Service } from '@/types';
 
@@ -234,45 +228,5 @@ export const TECH_STACK: readonly TechGroup[] = [
     id: 'cloud',
     label: 'Cloud & DevOps',
     items: ['AWS', 'Docker', 'Kubernetes', 'Terraform'],
-  },
-];
-
-/** Industries served (placeholder set — easy to curate). */
-export const INDUSTRIES: readonly FeatureItem[] = [
-  {
-    id: 'fintech',
-    title: 'Fintech',
-    description: 'Secure, compliant platforms for payments and banking.',
-    icon: Landmark,
-  },
-  {
-    id: 'healthcare',
-    title: 'Healthcare',
-    description: 'HIPAA-conscious systems for care and diagnostics.',
-    icon: HeartPulse,
-  },
-  {
-    id: 'ecommerce',
-    title: 'E-commerce',
-    description: 'High-conversion storefronts built to scale on demand.',
-    icon: ShoppingCart,
-  },
-  {
-    id: 'logistics',
-    title: 'Logistics',
-    description: 'Real-time tracking and optimisation across the supply chain.',
-    icon: Truck,
-  },
-  {
-    id: 'saas',
-    title: 'SaaS',
-    description: 'Multi-tenant products engineered for rapid growth.',
-    icon: Boxes,
-  },
-  {
-    id: 'manufacturing',
-    title: 'Manufacturing',
-    description: 'IoT and automation for the connected factory floor.',
-    icon: Factory,
   },
 ];
