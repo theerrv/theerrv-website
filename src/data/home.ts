@@ -28,6 +28,22 @@ import {
   PenTool,
   LayoutDashboard,
 } from 'lucide-react';
+import type { IconType } from 'react-icons';
+import {
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiTailwindcss,
+  SiNodedotjs,
+  SiPython,
+  SiPostgresql,
+  SiRedis,
+  SiGraphql,
+  SiDocker,
+  SiKubernetes,
+  SiTerraform,
+} from 'react-icons/si';
+import { FaAws } from 'react-icons/fa6';
 import type { FeatureItem, IconComponent, Service } from '@/types';
 
 /** Hero headline + supporting copy (mirrors the reference site). */
@@ -206,27 +222,33 @@ export const PROCESS: readonly ProcessStep[] = [
   },
 ];
 
-/** Technology stack, grouped. */
-export interface TechGroup {
-  id: string;
-  label: string;
-  items: readonly string[];
+/**
+ * Technology stack — a flat, ordered list (frontend → backend → cloud) for the
+ * marquee on the home page. Each item carries its brand glyph and brand colour
+ * so the strip reads as real logos, not text chips.
+ */
+export interface TechItem {
+  name: string;
+  icon: IconType;
+  /** Official brand colour (hex) applied to the glyph. */
+  color: string;
 }
 
-export const TECH_STACK: readonly TechGroup[] = [
-  {
-    id: 'frontend',
-    label: 'Frontend',
-    items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
-  },
-  {
-    id: 'backend',
-    label: 'Backend & Data',
-    items: ['Node.js', 'Python', 'PostgreSQL', 'Redis', 'GraphQL'],
-  },
-  {
-    id: 'cloud',
-    label: 'Cloud & DevOps',
-    items: ['AWS', 'Docker', 'Kubernetes', 'Terraform'],
-  },
+export const TECH_STACK: readonly TechItem[] = [
+  // Frontend
+  { name: 'React', icon: SiReact, color: '#61DAFB' },
+  { name: 'Next.js', icon: SiNextdotjs, color: '#0B1C30' },
+  { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
+  { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
+  // Backend & data
+  { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
+  { name: 'Python', icon: SiPython, color: '#3776AB' },
+  { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
+  { name: 'Redis', icon: SiRedis, color: '#DC382D' },
+  { name: 'GraphQL', icon: SiGraphql, color: '#E10098' },
+  // Cloud & DevOps
+  { name: 'AWS', icon: FaAws, color: '#FF9900' },
+  { name: 'Docker', icon: SiDocker, color: '#2496ED' },
+  { name: 'Kubernetes', icon: SiKubernetes, color: '#326CE5' },
+  { name: 'Terraform', icon: SiTerraform, color: '#7B42BC' },
 ];

@@ -112,9 +112,21 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(16px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
+        // Seamless marquee: the track holds two identical halves, so shifting
+        // by exactly -50% lands the copy on the original and loops with no jump.
+        'marquee-left': {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
+        'marquee-right': {
+          from: { transform: 'translateX(-50%)' },
+          to: { transform: 'translateX(0)' },
+        },
       },
       animation: {
         'fade-in-up': 'fade-in-up 0.5s ease-out both',
+        'marquee-left': 'marquee-left 38s linear infinite',
+        'marquee-right': 'marquee-right 44s linear infinite',
       },
     },
   },
