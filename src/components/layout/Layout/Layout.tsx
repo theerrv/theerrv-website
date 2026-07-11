@@ -27,22 +27,28 @@ import { Footer } from '../Footer/Footer';
 import { AnimatedOutlet } from '../AnimatedOutlet/AnimatedOutlet';
 import { WhatsAppButton } from '../WhatsAppButton/WhatsAppButton';
 import { prefetchRoutes } from '@/app/lazyPages';
+import { useFeatureFlags } from '@/config/featureFlagsContext';
 
 export function Layout() {
+  const flags = useFeatureFlags();
+
   useEffect(() => {
     // Warm route chunks during idle time. Fall back to a short timeout on
-    // browsers without requestIdleCallback (e.g. Safari).
+    // browsers without requestIdleCallback (e.g. Safari). Only prefetch pages
+    // that are actually reachable given the current feature flags.
+    const prefetch = () =>
+      prefetchRoutes({ portfolio: flags.portfolio, careers: flags.careers });
     const win = window as Window & {
       requestIdleCallback?: (cb: () => void) => number;
       cancelIdleCallback?: (id: number) => void;
     };
     if (win.requestIdleCallback) {
-      const id = win.requestIdleCallback(prefetchRoutes);
+      const id = win.requestIdleCallback(prefetch);
       return () => win.cancelIdleCallback?.(id);
     }
-    const id = window.setTimeout(prefetchRoutes, 1500);
+    const id = window.setTimeout(prefetch, 1500);
     return () => window.clearTimeout(id);
-  }, []);
+  }, [flags.portfolio, flags.careers]);
 
   return (
     <div className="flex min-h-screen flex-col bg-surface">

@@ -57,16 +57,23 @@ export const CareersPage = lazy(loadCareers);
 export const ContactPage = lazy(loadContact);
 export const NotFoundPage = lazy(loadNotFound);
 
+/** Which feature-flagged pages are reachable, so we don't prefetch dead chunks. */
+interface PrefetchOptions {
+  portfolio?: boolean;
+  careers?: boolean;
+}
+
 /**
  * Warm the chunk cache for the top-level routes. Safe to call repeatedly — the
  * underlying dynamic imports dedupe. Call from an idle callback after the first
- * page paints so it never competes with the initial render.
+ * page paints so it never competes with the initial render. Flagged-off pages
+ * aren't mounted as routes, so we skip prefetching them.
  */
-export function prefetchRoutes(): void {
+export function prefetchRoutes(options: PrefetchOptions = {}): void {
   void loadHome();
   void loadServices();
   void loadAbout();
-  void loadPortfolio();
-  void loadCareers();
   void loadContact();
+  if (options.portfolio) void loadPortfolio();
+  if (options.careers) void loadCareers();
 }

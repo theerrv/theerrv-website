@@ -13,6 +13,9 @@
 interface ImportMetaEnv {
   readonly VITE_API_BASE_URL?: string;
   readonly VITE_CONTACT_ENDPOINT?: string;
+  /** Feature flags (see src/config/featureFlags.ts). "true"/"false" strings. */
+  readonly VITE_FEATURE_PORTFOLIO?: string;
+  readonly VITE_FEATURE_CAREERS?: string;
 }
 
 interface ImportMeta {

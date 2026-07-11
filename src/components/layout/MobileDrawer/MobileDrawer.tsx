@@ -25,10 +25,9 @@ import { useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { Button } from '@/components/common';
-import { NAV_ITEMS } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
 import { SITE } from '@/constants/site';
-import { useScrollLock } from '@/hooks';
+import { useScrollLock, useVisibleNavItems } from '@/hooks';
 import { cn } from '@/utils/cn';
 import { Logo } from '../Logo/Logo';
 
@@ -39,6 +38,7 @@ interface MobileDrawerProps {
 
 export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
   useScrollLock(isOpen);
+  const navItems = useVisibleNavItems();
 
   // Close on Escape key while open.
   useEffect(() => {
@@ -100,7 +100,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
               aria-label="Mobile"
               className="flex flex-1 flex-col gap-1 px-4 py-6"
             >
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <NavLink
                   key={item.path}
                   to={item.path}

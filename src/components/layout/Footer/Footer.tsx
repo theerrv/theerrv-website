@@ -24,13 +24,14 @@
 import { Link } from 'react-router-dom';
 import { Linkedin, Twitter, Mail, Phone, MessageCircle } from 'lucide-react';
 import { Container } from '@/components/common';
-import { NAV_ITEMS } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
 import { SITE, SOCIAL_LINKS } from '@/constants/site';
+import { useVisibleNavItems } from '@/hooks';
 import { Logo } from '../Logo/Logo';
 
 export function Footer() {
   const currentYear = Math.max(SITE.copyrightYear, new Date().getFullYear());
+  const navItems = useVisibleNavItems();
 
   // Shared link styling for the two lower columns (muted navy → brand on hover).
   const linkClass =
@@ -133,7 +134,7 @@ export function Footer() {
               Quick Links
             </h2>
             <ul className="mt-6 space-y-4 text-sm font-semibold">
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.path}>
                   <Link to={item.path} className={linkClass}>
                     {item.label}

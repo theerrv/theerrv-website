@@ -24,6 +24,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { MotionConfig } from 'framer-motion';
 import { ErrorBoundary, ScrollToTop } from '@/components/common';
+import { FeatureFlagsProvider } from '@/config/FeatureFlagsProvider';
 
 interface AppProvidersProps {
   children: ReactNode;
@@ -44,7 +45,11 @@ export function AppProviders({ children }: AppProvidersProps) {
           <BrowserRouter>
             {/* Resets scroll to top on every route change (SPA behaviour). */}
             <ScrollToTop />
-            {children}
+            {/*
+             * Feature flags resolved once here so the router (below) and all
+             * chrome (navbar/drawer/footer) share a single consistent state.
+             */}
+            <FeatureFlagsProvider>{children}</FeatureFlagsProvider>
           </BrowserRouter>
         </MotionConfig>
       </HelmetProvider>

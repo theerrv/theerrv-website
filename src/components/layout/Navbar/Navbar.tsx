@@ -25,9 +25,8 @@ import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { Button } from '@/components/common';
-import { NAV_ITEMS } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
-import { useMediaQuery } from '@/hooks';
+import { useMediaQuery, useVisibleNavItems } from '@/hooks';
 import { cn } from '@/utils/cn';
 import { Logo } from '../Logo/Logo';
 import { MobileDrawer } from '../MobileDrawer/MobileDrawer';
@@ -39,6 +38,7 @@ export function Navbar() {
   const [isDrawerOpen, setDrawerOpen] = useState(false);
   const [isScrolled, setScrolled] = useState(false);
   const isDesktop = useMediaQuery('(min-width: 768px)');
+  const navItems = useVisibleNavItems();
 
   // Toggle the "scrolled" chrome based on window scroll position.
   useEffect(() => {
@@ -70,7 +70,7 @@ export function Navbar() {
 
         {/* Desktop links */}
         <ul className="hidden items-center gap-1 md:flex">
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <li key={item.path}>
               <NavLink
                 to={item.path}
