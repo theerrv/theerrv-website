@@ -41,10 +41,24 @@ Production launch runbook for theerrv.com. Code-level concerns are handled in
    `https://www.theerrv.com/health.txt` (HTTP 200, body `ok`) every 1–5 min.
    It's a tiny static file, so checks stay cheap. Alert to email/Slack.
 
+## Environment files
+
+- `.env.production` — committed, public non-secret defaults, auto-loaded by
+  Vite on `vite build`. Vercel dashboard vars override it at build time.
+- `.env.example` — template; copy to `.env.local` (gitignored) for local dev.
+
+## Scripts
+
+```bash
+npm run build:prod     # typecheck + production build (vite build --mode production)
+npm run preview:prod   # serve an existing production build locally
+npm run start:prod     # build:prod then serve — one-command local prod run
+```
+
 ## Pre-launch gate
 
 ```bash
-npm run typecheck && npm run lint && npm test && npm run build
+npm run typecheck && npm run lint && npm test && npm run build:prod
 ```
 
 All four must pass. Then push to the production branch (Vercel auto-deploys).
